@@ -39,6 +39,7 @@
 *.su
 *.symtypes
 *.tar
+*.txt
 *.xz
 *.zip
 Module.symvers
