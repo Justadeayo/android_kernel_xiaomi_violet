@@ -67,6 +67,12 @@ KBUILD_AFLAGS	+= $(lseinstr) $(brokengasinst)
 KBUILD_CFLAGS	+= $(call cc-option,-mabi=lp64)
 KBUILD_AFLAGS	+= $(call cc-option,-mabi=lp64)
 
+ifeq ($(cc-name),clang)
+KBUILD_CFLAGS	+= $(call cc-option,-mcpu=cortex-a55 -mtune=cortex-a55)
+else
+KBUILD_CFLAGS	+= $(call cc-option,-mcpu=cortex-a76.cortex-a55 -mtune=cortex-a76.cortex-a55)
+endif
+
 ifeq ($(CONFIG_SHADOW_CALL_STACK), y)
 KBUILD_CFLAGS	+= -ffixed-x18
 endif
