@@ -24,6 +24,17 @@ enum { sysctl_hung_task_timeout_secs = 0 };
 #define MAX_MARGIN_LEVELS (MAX_CLUSTERS - 1)
 
 extern unsigned int sysctl_sched_latency;
+#ifdef CONFIG_UCLAMP_TASK
+extern unsigned int sysctl_sched_uclamp_util_min;
+extern unsigned int sysctl_sched_uclamp_util_max;
+extern unsigned int sysctl_sched_uclamp_util_min_rt_default;
+extern unsigned int sysctl_sched_uclamp_max_filter_divider;
+#endif
+#ifdef CONFIG_UCLAMP_TASK
+extern int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
+				       void *buffer, size_t *lenp,
+				       loff_t *ppos);
+#endif
 extern unsigned int sysctl_sched_min_granularity;
 extern unsigned int sysctl_sched_sync_hint_enable;
 extern unsigned int sysctl_sched_cstate_aware;
