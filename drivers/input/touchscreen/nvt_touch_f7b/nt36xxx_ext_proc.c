@@ -595,6 +595,8 @@ static int32_t nvt_get_oem_data(uint8_t *data, uint32_t flash_address, int32_t s
 {
 	return 0;
 
+	{
+
 	uint8_t buf[64] = {0};
 	uint8_t tmp_data[512] = {0};
 	int32_t count_256 = 0;
@@ -708,6 +710,7 @@ get_oem_data_out:
 	NVT_LOG("--\n");
 
 	return ret;
+	}
 }
 
 /* add touchpad information by zhangchaofan start, 2018-09-06*/
