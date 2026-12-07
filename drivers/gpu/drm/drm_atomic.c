@@ -894,7 +894,7 @@ static int drm_atomic_plane_check(struct drm_plane *plane,
 	/* Check whether this plane supports the fb pixel format. */
 	ret = drm_plane_check_pixel_format(plane, state->fb->format->format);
 	if (ret) {
-		struct drm_format_name_buf format_name;
+		struct drm_format_name_buf format_name __maybe_unused;
 		DRM_DEBUG_ATOMIC("Invalid pixel format %s\n",
 		                 drm_get_format_name(state->fb->format->format,
 		                                     &format_name));
@@ -951,7 +951,7 @@ static void drm_atomic_plane_print_state(struct drm_printer *p,
 	if (state->fb) {
 		struct drm_framebuffer *fb = state->fb;
 		int i, n = fb->format->num_planes;
-		struct drm_format_name_buf format_name;
+		struct drm_format_name_buf format_name __maybe_unused;
 
 		drm_printf(p, "\t\tformat=%s\n",
 		              drm_get_format_name(fb->format->format, &format_name));
