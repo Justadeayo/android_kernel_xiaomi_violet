@@ -139,7 +139,11 @@ static void devfreq_max_unboost(struct work_struct *work)
 
 static void devfreq_update_boosts(struct boost_dev *b, unsigned long state)
 {
-	struct devfreq *df = b->df;
+	struct devfreq *df = READ_ONCE(b->df);
+
+	/* The devfreq device may not have registered yet */
+	if (!df)
+		return;
 
 	mutex_lock(&df->lock);
 	if (state & BIT(SCREEN_OFF)) {
