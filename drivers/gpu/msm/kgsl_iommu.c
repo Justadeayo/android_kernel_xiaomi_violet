@@ -791,7 +791,7 @@ static struct kgsl_process_private *kgsl_iommu_identify_process(u64 ptbase)
 	}
 
 	mutex_unlock(&kgsl_driver.process_mutex);
-	return p;
+	return NULL;
 }
 
 static int kgsl_iommu_fault_handler(struct iommu_domain *domain,
